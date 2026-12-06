@@ -1,1 +1,47 @@
+name: Build Lich Thy Hui IPA
 
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    defaults:
+      run:
+        working-directory: Lich-Thy-Hui-4.9.2-iOS/ThyHui-iOS
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Build iOS
+        run: |
+          xcodebuild \
+            -project LichThyHui.xcodeproj \
+            -scheme LichThyHui \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO build
+
+      - name: Create IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/LichThyHui.app Payload/
+          zip -qr LichThyHui.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LichThyHui-IPA
+          path: Lich-Thy-Hui-4.9.2-iOS/ThyHui-iOS/LichThyHui.ipa
