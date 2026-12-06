@@ -1,0 +1,38 @@
+name: LichThyHui
+options:
+  deploymentTarget:
+    iOS: '16.0'
+targets:
+  LichThyHui:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes: [Web]
+      - path: App/Web
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: vn.lichthyhui.ios
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Lịch Thy Húi
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - target: LichWidget
+        embed: true
+  LichWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widget
+        excludes: [Info.plist]
+    info:
+      path: Widget/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: vn.lichthyhui.ios.widget
+        SKIP_INSTALL: YES
