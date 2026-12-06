@@ -1,7 +1,6 @@
 name: Build Lich Thy Hui IPA
 
-on:
-  workflow_dispatch:
+"on": [push, workflow_dispatch]
 
 permissions:
   contents: read
